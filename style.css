@@ -1,0 +1,304 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: light dark;
+  --bg: #f4f4ed;
+  --card: #fffef8;
+  --ink: #19392f;
+  --edge: #c9d3c7;
+  --accent: #155d46;
+  --on: #fff;
+  --pale: #dfebe0;
+}
+@media (prefers-color-scheme: dark) {
+  html {
+    --bg: #13201b;
+    --card: #1d2d25;
+    --ink: #e6efe5;
+    --edge: #43574a;
+    --accent: #9cd7af;
+    --on: #102a1a;
+    --pale: #304638;
+  }
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.45 system-ui,
+    sans-serif;
+  max-width: 620px;
+  margin: auto;
+  padding: 14px 14px 100px;
+}
+header,
+.row,
+nav,
+.line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  justify-content: space-between;
+  padding: 4px 2px 13px;
+  border-bottom: 1px solid var(--edge);
+}
+header strong {
+  font-size: 23px;
+}
+small {
+  opacity: 0.78;
+}
+section,
+details {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  padding: 14px;
+  margin: 10px 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--card);
+  padding: 7px;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  min-height: 44px;
+}
+.row > * {
+  flex: 1;
+  min-width: 0;
+}
+.on,
+.save {
+  background: var(--accent);
+  color: var(--on);
+}
+.keys,
+.cats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.keys button {
+  font-size: 21px;
+  min-height: 48px;
+}
+.cats button {
+  font-size: 14px;
+}
+.amount {
+  text-align: right;
+  font-size: clamp(32px, 8vw, 48px);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  margin: 6px 0;
+}
+.line {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+label {
+  display: block;
+  font-size: 14px;
+  margin: 6px 0;
+}
+label input,
+label select {
+  display: block;
+  width: 100%;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 620px);
+  background: var(--card);
+  padding: 8px 10px max(8px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--edge);
+}
+nav button {
+  flex: 1;
+  border: 0;
+}
+h1 {
+  font-size: 25px;
+  margin-bottom: 4px;
+}
+h2 {
+  font-size: 18px;
+}
+.bar {
+  height: 8px;
+  background: var(--pale);
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+.bar i {
+  height: 100%;
+  display: block;
+  background: var(--accent);
+}
+#notice:not(:empty) {
+  position: fixed;
+  bottom: 78px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px;
+  border-radius: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94vw;
+}
+.item {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0;
+}
+.item button:first-child {
+  flex: 1;
+  text-align: left;
+}
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+details button {
+  margin: 3px;
+}
+em {
+  font-style: normal;
+}
+a {
+  color: var(--accent);
+}
+
+.chart-track {
+  height: 12px;
+  position: relative;
+  margin: 8px 2px;
+  background: var(--pale);
+  border-radius: 3px;
+}
+.chart-fill {
+  display: block;
+  background: var(--accent);
+  height: 100%;
+  border-radius: 3px;
+}
+.budget-line {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  border-left: 3px solid var(--ink);
+  transform: translateX(-2px);
+}
+
+/* v1.1.0 */
+/* 提示框裡的按鈕：與提示框同底色、亮色字加外框與底線，淺色與深色模式皆清楚 */
+#notice button {
+  background: transparent;
+  color: var(--bg);
+  border: 2px solid var(--bg);
+  font-weight: 700;
+  text-decoration: underline;
+  min-height: 40px;
+  padding: 4px 12px;
+  margin-left: 8px;
+}
+/* 首頁一鍵備份列 */
+.backup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  padding: 10px 14px;
+  margin: 10px 0;
+}
+.backup-row.warn {
+  background: #f9eeda;
+  border-color: #cb972a;
+  color: #3d2a00;
+}
+.backup-row button {
+  flex: none;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+/* 明細：往左滑才露出刪除 */
+.item .swipe-del {
+  display: none;
+}
+.item.open .swipe-del {
+  display: block;
+  flex: none;
+}
+.danger,
+.item .swipe-del {
+  background: #b3261e;
+  color: #fff;
+  border-color: #b3261e;
+}
+h2.line span {
+  display: flex;
+  gap: 6px;
+}
+h2.line button {
+  font-size: 15px;
+}
+/* 對話框 */
+dialog {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  width: min(92vw, 420px);
+  padding: 16px;
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+dialog .row {
+  margin-top: 14px;
+}
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+label.check input {
+  width: auto;
+  display: inline;
+}
+.pick {
+  display: grid;
+  gap: 6px;
+  max-height: 50vh;
+  overflow: auto;
+}
+.pick button {
+  text-align: left;
+}
+/* 提示改在畫面上方，避免蓋住數字鍵與 ✓，記完可以馬上記下一筆 */
+#notice:not(:empty) {
+  bottom: auto;
+  top: max(10px, env(safe-area-inset-top));
+  z-index: 10;
+}
