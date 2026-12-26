@@ -1,4 +1,4 @@
-const prefix='light-ledger:'+self.registration.scope+':',cache=prefix+'1.2.0';
+const prefix='light-ledger:'+self.registration.scope+':',cache=prefix+'1.3.0';
 const assets=['./','./index.html','./design-tokens.css','./style.css','./app.mjs','./core.mjs','./db.mjs','./drive.mjs','./manifest.webmanifest','./icon192.png','./icon512.png','./CHANGELOG.md'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(assets.map(a=>new Request(a,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data==='activate')self.skipWaiting()});

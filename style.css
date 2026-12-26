@@ -15,16 +15,17 @@ html {
   --key: var(--color-canvas-soft);
 }
 @media (prefers-color-scheme: dark) {
+  /* v1.3.0：深色模式改用 Notion 深灰色系；避免純黑配純白，主要文字對比 12～14:1 */
   html {
-    --bg: #13201b;
-    --card: #1d2d25;
-    --ink: #e6efe5;
-    --edge: #43574a;
-    --accent: #9cd7af;
-    --on: #102a1a;
-    --pale: #304638;
-    --accent-press: #7fbf95;
-    --key: #24372d;
+    --bg: #191919;
+    --card: #252525;
+    --ink: #e6e6e5;
+    --edge: #3a3a3a;
+    --accent: #6cb4ee;
+    --accent-press: #8ec5f2;
+    --on: #191919;
+    --pale: #3a3a3a;
+    --key: #303030;
   }
 }
 body {
@@ -98,6 +99,7 @@ button {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on);
+  font-weight: 600;
 }
 .save {
   border-radius: var(--radius-full);

@@ -1,4 +1,4 @@
-# 輕記帳 1.2.0
+# 輕記帳 1.3.0
 解壓縮後在包含 index.html 的目錄執行：
 ```sh
 python3 -m http.server 8765 --bind 127.0.0.1
