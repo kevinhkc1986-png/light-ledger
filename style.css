@@ -1,15 +1,18 @@
 * {
   box-sizing: border-box;
 }
+/* v1.2.0：淺色模式改用 DESIGN.md（Notion 風格）的 design-tokens.css；深色模式暫時沿用原配色 */
 html {
   color-scheme: light dark;
-  --bg: #f4f4ed;
-  --card: #fffef8;
-  --ink: #19392f;
-  --edge: #c9d3c7;
-  --accent: #155d46;
-  --on: #fff;
-  --pale: #dfebe0;
+  --bg: var(--color-canvas-soft);
+  --card: var(--color-surface);
+  --ink: var(--color-ink-secondary);
+  --edge: var(--color-hairline);
+  --accent: var(--color-primary);
+  --accent-press: var(--color-primary-active);
+  --on: var(--color-on-primary);
+  --pale: var(--color-hairline);
+  --key: var(--color-canvas-soft);
 }
 @media (prefers-color-scheme: dark) {
   html {
@@ -20,14 +23,14 @@ html {
     --accent: #9cd7af;
     --on: #102a1a;
     --pale: #304638;
+    --accent-press: #7fbf95;
+    --key: #24372d;
   }
 }
 body {
   background: var(--bg);
   color: var(--ink);
-  font:
-    16px/1.45 system-ui,
-    sans-serif;
+  font: 16px/1.5 var(--font-body-md);
   max-width: 620px;
   margin: auto;
   padding: 14px 14px 100px;
@@ -47,6 +50,7 @@ header {
 }
 header strong {
   font-size: 23px;
+  letter-spacing: -0.25px;
 }
 small {
   opacity: 0.78;
@@ -55,7 +59,7 @@ section,
 details {
   background: var(--card);
   border: 1px solid var(--edge);
-  border-radius: 15px;
+  border-radius: var(--radius-lg);
   padding: 14px;
   margin: 10px 0;
 }
@@ -65,10 +69,21 @@ select {
   font: inherit;
   color: inherit;
   border: 1px solid var(--edge);
-  border-radius: 9px;
+  border-radius: var(--radius-md);
   background: var(--card);
   padding: 7px;
   max-width: 100%;
+}
+input,
+select {
+  border-color: rgb(221 221 221);
+  border-radius: var(--radius-xs);
+}
+@media (prefers-color-scheme: dark) {
+  input,
+  select {
+    border-color: var(--edge);
+  }
 }
 button {
   cursor: pointer;
@@ -81,7 +96,16 @@ button {
 .on,
 .save {
   background: var(--accent);
+  border-color: var(--accent);
   color: var(--on);
+}
+.save {
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+.on:active,
+.save:active {
+  background: var(--accent-press);
 }
 .keys,
 .cats {
@@ -90,8 +114,19 @@ button {
   gap: 5px;
 }
 .keys button {
+  background: var(--key);
+  border-color: transparent;
   font-size: 21px;
   min-height: 48px;
+}
+.keys button.save {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on);
+  border-radius: var(--radius-md);
+}
+.keys button.save:active {
+  background: var(--accent-press);
 }
 .cats button {
   font-size: 14px;
@@ -133,6 +168,7 @@ nav button {
 }
 h1 {
   font-size: 25px;
+  letter-spacing: -0.5px;
   margin-bottom: 4px;
 }
 h2 {
@@ -226,7 +262,7 @@ a {
   gap: 8px;
   background: var(--card);
   border: 1px solid var(--edge);
-  border-radius: 15px;
+  border-radius: var(--radius-lg);
   padding: 10px 14px;
   margin: 10px 0;
 }
@@ -268,7 +304,7 @@ dialog {
   background: var(--card);
   color: var(--ink);
   border: 1px solid var(--edge);
-  border-radius: 15px;
+  border-radius: var(--radius-lg);
   width: min(92vw, 420px);
   padding: 16px;
 }
